@@ -11,7 +11,7 @@ app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
 
 // address of the Flask API from sprint 1
-const API = 'http://127.0.0.1:5000/api';
+const API = 'https://two368-final-for-render-1.onrender.com/api';
 
 // these find a name from an id, so primary keys are never shown on a page
 function customerName(customers, id) {
@@ -379,5 +379,5 @@ app.post('/returns/delete', function(req, res) {
 });
 
 
-app.listen(8080);
+app.listen(process.env.PORT || 8080);
 console.log('8080 is the magic port');
