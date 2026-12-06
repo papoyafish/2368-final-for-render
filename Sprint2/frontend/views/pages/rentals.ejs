@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head'); %>
+</head>
+<body>
+    <%- include('../partials/header'); %>
+
+    <h1>Rentals</h1>
+
+    <h3>New rental</h3>
+    <form action="/rentals/add" method="POST">
+        Customer:
+        <select name="customerid">
+            <% for (let i = 0; i < customers.length; i++) { %>
+                <option value="<%= customers[i].id %>"><%= customers[i].firstname %> <%= customers[i].lastname %></option>
+            <% } %>
+        </select>
+        Equipment:
+        <select name="equipmentid">
+            <% for (let i = 0; i < equipment.length; i++) { %>
+                <option value="<%= equipment[i].id %>"><%= equipment[i].equipmentname %></option>
+            <% } %>
+        </select>
+        Quantity: <input name="quantity">
+        <button type="submit">Rent</button>
+    </form>
+    <br>
+
+    <table border="1">
+        <tr><th>Date</th><th>Customer</th><th>Equipment</th><th>Quantity</th><th></th></tr>
+        <% for (let i = 0; i < rentals.length; i++) { %>
+            <tr>
+                <td><%= rentals[i].date %></td>
+                <td><%= rentals[i].customer %></td>
+                <td><%= rentals[i].equipment %></td>
+                <td>
+                    <form action="/rentals/update" method="POST">
+                        <input type="hidden" name="id" value="<%= rentals[i].id %>">
+                        <input name="quantity" value="<%= rentals[i].quantity %>" size="4">
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+                <td>
+                    <form action="/rentals/delete" method="POST">
+                        <input type="hidden" name="id" value="<%= rentals[i].id %>">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        <% } %>
+    </table>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head'); %>
+</head>
+<body>
+    <%- include('../partials/header'); %>
+
+    <h1>Returns</h1>
+
+    <h3>New return</h3>
+    <form action="/returns/add" method="POST">
+        Customer:
+        <select name="customerid">
+            <% for (let i = 0; i < customers.length; i++) { %>
+                <option value="<%= customers[i].id %>"><%= customers[i].firstname %> <%= customers[i].lastname %></option>
+            <% } %>
+        </select>
+        Equipment:
+        <select name="equipmentid">
+            <% for (let i = 0; i < equipment.length; i++) { %>
+                <option value="<%= equipment[i].id %>"><%= equipment[i].equipmentname %></option>
+            <% } %>
+        </select>
+        Quantity: <input name="quantity">
+        <button type="submit">Return</button>
+    </form>
+    <br>
+
+    <table border="1">
+        <tr><th>Date</th><th>Customer</th><th>Equipment</th><th>Quantity</th><th></th></tr>
+        <% for (let i = 0; i < returns.length; i++) { %>
+            <tr>
+                <td><%= returns[i].date %></td>
+                <td><%= returns[i].customer %></td>
+                <td><%= returns[i].equipment %></td>
+                <td>
+                    <form action="/returns/update" method="POST">
+                        <input type="hidden" name="id" value="<%= returns[i].id %>">
+                        <input name="quantity" value="<%= returns[i].quantity %>" size="4">
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+                <td>
+                    <form action="/returns/delete" method="POST">
+                        <input type="hidden" name="id" value="<%= returns[i].id %>">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        <% } %>
+    </table>
+</body>
+</html>

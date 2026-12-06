@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head'); %>
+</head>
+<body>
+    <%- include('../partials/header'); %>
+
+    <h1>Edit Category</h1>
+
+    <form action="/categories/update" method="POST">
+        <input type="hidden" name="id" value="<%= category.id %>">
+        Name: <input name="categoryname" value="<%= category.categoryname %>"><br><br>
+        Description: <input name="description" value="<%= category.description %>"><br><br>
+        <button type="submit">Save</button>
+    </form>
+</body>
+</html>

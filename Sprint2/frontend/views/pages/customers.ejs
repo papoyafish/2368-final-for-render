@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head'); %>
+</head>
+<body>
+    <%- include('../partials/header'); %>
+
+    <h1>Customers</h1>
+
+    <h3>Add a customer</h3>
+    <form action="/customers/add" method="POST">
+        First name: <input name="firstname">
+        Last name: <input name="lastname">
+        Email: <input name="email">
+        <button type="submit">Add</button>
+    </form>
+    <br>
+
+    <table border="1">
+        <tr><th>First Name</th><th>Last Name</th><th>Email</th><th></th></tr>
+        <% for (let i = 0; i < customers.length; i++) { %>
+            <tr>
+                <td><%= customers[i].firstname %></td>
+                <td><%= customers[i].lastname %></td>
+                <td><%= customers[i].email %></td>
+                <td>
+                    <form action="/customers/edit" method="POST" style="display:inline">
+                        <input type="hidden" name="id" value="<%= customers[i].id %>">
+                        <button type="submit">Edit</button>
+                    </form>
+                    <form action="/customers/delete" method="POST" style="display:inline">
+                        <input type="hidden" name="id" value="<%= customers[i].id %>">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        <% } %>
+    </table>
+</body>
+</html>

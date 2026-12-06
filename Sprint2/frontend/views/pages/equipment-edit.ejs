@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head'); %>
+</head>
+<body>
+    <%- include('../partials/header'); %>
+
+    <h1>Edit Equipment</h1>
+
+    <form action="/equipment/update" method="POST">
+        <input type="hidden" name="id" value="<%= item.id %>">
+        Name: <input name="equipmentname" value="<%= item.equipmentname %>"><br><br>
+        Category:
+        <select name="categoryid">
+            <% for (let i = 0; i < categories.length; i++) { %>
+                <% if (categories[i].id == item.categoryid) { %>
+                    <option value="<%= categories[i].id %>" selected><%= categories[i].categoryname %></option>
+                <% } else { %>
+                    <option value="<%= categories[i].id %>"><%= categories[i].categoryname %></option>
+                <% } %>
+            <% } %>
+        </select><br><br>
+        Daily rate: <input name="dailyrate" value="<%= item.dailyrate %>"><br><br>
+        Quantity available: <input name="quantityavailable" value="<%= item.quantityavailable %>"><br><br>
+        <button type="submit">Save</button>
+    </form>
+</body>
+</html>

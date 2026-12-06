@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head'); %>
+</head>
+<body>
+    <%- include('../partials/header'); %>
+
+    <h1>Customer Rentals</h1>
+
+    <form action="/customer-rentals" method="POST">
+        <select name="customerid">
+            <% for (let i = 0; i < customers.length; i++) { %>
+                <% if (selected && selected.id == customers[i].id) { %>
+                    <option value="<%= customers[i].id %>" selected><%= customers[i].firstname %> <%= customers[i].lastname %></option>
+                <% } else { %>
+                    <option value="<%= customers[i].id %>"><%= customers[i].firstname %> <%= customers[i].lastname %></option>
+                <% } %>
+            <% } %>
+        </select>
+        <button type="submit">Show</button>
+    </form>
+
+    <% if (selected) { %>
+        <h3>Rentals for <%= selected.name %></h3>
+        <table border="1">
+            <tr><th>Date</th><th>Equipment</th><th>Quantity</th></tr>
+            <% for (let i = 0; i < selected.rentals.length; i++) { %>
+                <tr>
+                    <td><%= selected.rentals[i].date %></td>
+                    <td><%= selected.rentals[i].equipment %></td>
+                    <td><%= selected.rentals[i].quantity %></td>
+                </tr>
+            <% } %>
+        </table>
+
+        <h3>Returns for <%= selected.name %></h3>
+        <table border="1">
+            <tr><th>Date</th><th>Equipment</th><th>Quantity</th></tr>
+            <% for (let i = 0; i < selected.returns.length; i++) { %>
+                <tr>
+                    <td><%= selected.returns[i].date %></td>
+                    <td><%= selected.returns[i].equipment %></td>
+                    <td><%= selected.returns[i].quantity %></td>
+                </tr>
+            <% } %>
+        </table>
+    <% } %>
+</body>
+</html>

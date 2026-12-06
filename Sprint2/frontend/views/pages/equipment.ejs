@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head'); %>
+</head>
+<body>
+    <%- include('../partials/header'); %>
+
+    <h1>Equipment</h1>
+
+    <h3>Add equipment</h3>
+    <form action="/equipment/add" method="POST">
+        Name: <input name="equipmentname">
+        Category:
+        <select name="categoryid">
+            <% for (let i = 0; i < categories.length; i++) { %>
+                <option value="<%= categories[i].id %>"><%= categories[i].categoryname %></option>
+            <% } %>
+        </select>
+        Daily rate: <input name="dailyrate">
+        Quantity: <input name="quantityavailable">
+        <button type="submit">Add</button>
+    </form>
+    <br>
+
+    <table border="1">
+        <tr><th>Equipment</th><th>Category</th><th>Daily Rate</th><th>Quantity Available</th><th></th></tr>
+        <% for (let i = 0; i < equipment.length; i++) { %>
+            <tr>
+                <td><%= equipment[i].equipmentname %></td>
+                <td><%= equipment[i].categoryname %></td>
+                <td><%= equipment[i].dailyrate %></td>
+                <td><%= equipment[i].quantityavailable %></td>
+                <td>
+                    <form action="/equipment/edit" method="POST" style="display:inline">
+                        <input type="hidden" name="id" value="<%= equipment[i].id %>">
+                        <button type="submit">Edit</button>
+                    </form>
+                    <form action="/equipment/delete" method="POST" style="display:inline">
+                        <input type="hidden" name="id" value="<%= equipment[i].id %>">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        <% } %>
+    </table>
+</body>
+</html>

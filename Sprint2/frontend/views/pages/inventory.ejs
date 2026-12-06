@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head'); %>
+</head>
+<body>
+    <%- include('../partials/header'); %>
+
+    <h1>Current Inventory</h1>
+
+    <table border="1">
+        <tr><th>Equipment</th><th>Quantity Available</th></tr>
+        <% for (let i = 0; i < inventory.length; i++) { %>
+            <tr>
+                <td><%= inventory[i].equipmentname %></td>
+                <td><%= inventory[i].quantityavailable %></td>
+            </tr>
+        <% } %>
+    </table>
+</body>
+</html>

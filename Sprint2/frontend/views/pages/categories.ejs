@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head'); %>
+</head>
+<body>
+    <%- include('../partials/header'); %>
+
+    <h1>Categories</h1>
+
+    <h3>Add a category</h3>
+    <form action="/categories/add" method="POST">
+        Name: <input name="categoryname">
+        Description: <input name="description">
+        <button type="submit">Add</button>
+    </form>
+    <br>
+
+    <table border="1">
+        <tr><th>Category</th><th>Description</th><th></th></tr>
+        <% for (let i = 0; i < categories.length; i++) { %>
+            <tr>
+                <td><%= categories[i].categoryname %></td>
+                <td><%= categories[i].description %></td>
+                <td>
+                    <form action="/categories/edit" method="POST" style="display:inline">
+                        <input type="hidden" name="id" value="<%= categories[i].id %>">
+                        <button type="submit">Edit</button>
+                    </form>
+                    <form action="/categories/delete" method="POST" style="display:inline">
+                        <input type="hidden" name="id" value="<%= categories[i].id %>">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        <% } %>
+    </table>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "equipment-rental-frontend",
+  "version": "1.0.0",
+  "description": "Sprint 2 frontend for the equipment rental project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.1"
+  }
+}
